@@ -1,0 +1,81 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #f0f0f0;
+    overflow: hidden;
+  }
+  .lizard {
+    position: fixed;
+    pointer-events: none;
+    font-size: 64px; /* bigger lizards */
+    transform-origin: center center;
+    animation: floatUp 2s forwards linear;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-200px) scale(1) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<script>
+(function(){
+  const EMOJI = "🦎";
+  const body = document.body;
+
+
+  function makeLizard(x, y) {
+    const el = document.createElement("div");
+    el.className = "lizard";
+    el.textContent = EMOJI;
+
+
+    const size = 50 + Math.random()*50;
+    el.style.fontSize = size + "px";
+
+
+    const offsetX = -size/2 + (Math.random()*50 -25);
+    const offsetY = -size/2 + (Math.random()*50 -25);
+
+
+    el.style.left = (x + offsetX) + "px";
+    el.style.top = (y + offsetY) + "px";
+
+
+    el.style.transform = `translateY(0) rotate(${Math.random()*360}deg)`;
+
+
+    body.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }
+
+
+  function spawnLizards(count) {
+    for (let i = 0; i < count; i++) {
+      const x = Math.random()*window.innerWidth;
+      const y = Math.random()*window.innerHeight;
+      makeLizard(x, y);
+    }
+  }
+
+
+  setInterval(() => spawnLizards(15), 100);
+
+
+  window.addEventListener("pointerdown", e => {
+    for(let i=0;i<30;i++) {
+      makeLizard(e.clientX + (Math.random()*200-100), e.clientY + (Math.random()*200-100));
+    }
+  });
+})();
+</script>
+</body>
+</html>
